@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comm-Link</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">COMM-LINK</div>
+    <div id="livePill" class="pill connecting">CONNECTING</div>
+    <button id="reloadBtn" type="button">Reload Spectrum</button>
+  </header>
+
+  <aside class="panel">
+    <h1>Return to ship</h1>
+    <p class="hint">Overlays stay off. Guidance is shown only in this window.</p>
+
+    <div class="compass-wrap">
+      <canvas id="compass" width="240" height="240"></canvas>
+      <div id="quality" class="quality none">NO FIX</div>
+    </div>
+
+    <div class="readout">
+      <div><span>Distance</span><strong id="distance">—</strong></div>
+      <div><span>Bearing</span><strong id="bearing">—</strong></div>
+    </div>
+
+    <p id="prompt" class="prompt">Type /showlocation in chat. The game copies coordinates to the clipboard.</p>
+
+    <div class="buttons">
+      <button id="markBtn" type="button">MARK SHIP</button>
+      <button id="clearBtn" type="button" class="secondary">Clear mark</button>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Place</dt><dd id="place">—</dd></div>
+      <div><dt>Last fix</dt><dd id="fixAge">none</dd></div>
+      <div><dt>Ship mark</dt><dd id="markAge">none</dd></div>
+      <div><dt>Telemetry</dt><dd id="telStatus">offline</dd></div>
+    </dl>
+
+    <label class="pass">
+      Telemetry passphrase
+      <input id="passInput" type="password" autocomplete="off" placeholder="From game options" />
+    </label>
+    <button id="passBtn" type="button" class="secondary">Save passphrase</button>
+    <p class="fine">Clipboard text is read on this PC. Only matching Coordinates lines are kept. Location is never uploaded.</p>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
