@@ -31,6 +31,22 @@ Text size and message color are under **☰ > Spectrum Settings**, in the Comm-L
 
 > **Unofficial fan project, not affiliated with or endorsed by Cloud Imperium Games / Roberts Space Industries. Star Citizen and Spectrum are trademarks of CIG.**
 
+## Windows ship return
+
+The Windows app can mark a parked ship and show a compass and distance back to it. Guidance stays inside the Comm-Link window. There is no in-game overlay.
+
+1. In Star Citizen, open chat and type `/showlocation`. The game copies your position to the clipboard, for example `Coordinates: x:-18987611118.853100 y:-2709009661.656378 z:380537.923757`.
+2. Comm-Link reads that line on this PC. Other clipboard text is ignored and is not saved.
+3. Press **MARK SHIP** while you are at the parked ship.
+4. Later, type `/showlocation` again. The panel shows distance and bearing. **EXACT** means both readings came from `/showlocation`. **ESTIMATED** means Comm-Link is filling the gap with official telemetry heading and speed.
+5. If a reading is stale, missing, taken during quantum travel, or from another star system, the compass is hidden and the panel asks for a fresh `/showlocation`.
+
+Turn on Game Telemetry in the game options and paste the passphrase into Comm-Link if you want estimated updates between `/showlocation` readings. Telemetry gives heading, speed, altitude, and place names. It does not give coordinates.
+
+To check the distance in game, park, mark the ship, fly a short straight line, land or stop, type `/showlocation`, and compare the Comm-Link distance with the in-game marker or a second `/showlocation` at the ship. A 20.9 km hop should read about 20.9 km.
+
+<p align="center"><img src="docs/images/ship-return.png" width="340" alt="Comm-Link Windows ship-return panel with compass, exact distance, and MARK SHIP"></p>
+
 ## Download
 
 Get the latest builds from the [Releases page](../../releases).
@@ -46,10 +62,24 @@ Get the latest builds from the [Releases page](../../releases).
 3. Tap **Install**. Future versions install over the top, and you stay signed in.
 
 ### Windows
-1. Download the zip from the Releases page.
+1. Download the zip from the Releases page, or build it from `windows/` as described below.
 2. Extract it anywhere, for example `C:\Users\<you>\AppData\Local\Programs\Comm-Link`.
 3. Run `Comm-Link.exe`.
 4. The app isn't code-signed, so Windows SmartScreen may warn you. Click **More info > Run anyway**.
+
+### Build the Windows app
+
+On a Windows PC, or on Linux with Node.js 22:
+
+```
+cd windows
+npm install
+npm test
+npm start
+npm run dist:win
+```
+
+The zip is written to `windows/dist/Comm-Link-Windows-1.6.0.zip`. Extract it and run `Comm-Link.exe`.
 
 ## Verify your download
 
